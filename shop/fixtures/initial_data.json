@@ -1,0 +1,172 @@
+[
+  {"model": "shop.category", "pk": 1, "fields": {"name": "Смартфоны", "created_at": "2025-01-10T10:00:00Z"}},
+  {"model": "shop.category", "pk": 2, "fields": {"name": "Ноутбуки", "created_at": "2025-01-10T10:01:00Z"}},
+  {"model": "shop.category", "pk": 3, "fields": {"name": "Телевизоры", "created_at": "2025-01-10T10:02:00Z"}},
+  {"model": "shop.category", "pk": 4, "fields": {"name": "Планшеты", "created_at": "2025-01-10T10:03:00Z"}},
+  {"model": "shop.category", "pk": 5, "fields": {"name": "Наушники", "created_at": "2025-01-10T10:04:00Z"}},
+  {"model": "shop.category", "pk": 6, "fields": {"name": "Аксессуары", "created_at": "2025-01-10T10:05:00Z"}},
+
+  {
+    "model": "shop.product", "pk": 1,
+    "fields": {
+      "category": 1, "name": "Samsung Galaxy S24 Ultra",
+      "description": "Флагманский смартфон с процессором Snapdragon 8 Gen 3, 12 ГБ оперативной памяти и основной камерой 200 МП. AMOLED-дисплей 6.8 дюймов с частотой 120 Гц, встроенный стилус S Pen, аккумулятор 5000 мАч.",
+      "price": "599990.00", "image": "", "created_at": "2025-02-01T09:00:00Z"
+    }
+  },
+  {
+    "model": "shop.product", "pk": 2,
+    "fields": {
+      "category": 1, "name": "iPhone 15 Pro Max",
+      "description": "Смартфон Apple с чипом A17 Pro, экраном Super Retina XDR 6.7 дюймов и системой камер с 5-кратным оптическим зумом. Корпус из титана, USB-C, Dynamic Island.",
+      "price": "749990.00", "image": "", "created_at": "2025-02-03T10:00:00Z"
+    }
+  },
+  {
+    "model": "shop.product", "pk": 3,
+    "fields": {
+      "category": 1, "name": "Xiaomi 14 Pro",
+      "description": "Топовый смартфон Xiaomi с камерой Leica, процессором Snapdragon 8 Gen 3 и зарядкой 120 Вт. AMOLED 6.73 дюймов, 4880 мАч, IP68.",
+      "price": "389990.00", "image": "", "created_at": "2025-02-05T11:00:00Z"
+    }
+  },
+  {
+    "model": "shop.product", "pk": 4,
+    "fields": {
+      "category": 1, "name": "Google Pixel 8a",
+      "description": "Смартфон с фирменным чипом Google Tensor G3, продвинутой камерой с ИИ и чистым Android. OLED 6.1 дюймов, IP67, 7 лет обновлений.",
+      "price": "279990.00", "image": "", "created_at": "2025-02-07T12:00:00Z"
+    }
+  },
+
+  {
+    "model": "shop.product", "pk": 5,
+    "fields": {
+      "category": 2, "name": "Apple MacBook Pro 14 M3",
+      "description": "Профессиональный ноутбук с чипом Apple M3, дисплеем Liquid Retina XDR 14.2 дюймов, 18 часами автономной работы. 18 ГБ RAM, 512 ГБ SSD.",
+      "price": "899990.00", "image": "", "created_at": "2025-02-10T09:00:00Z"
+    }
+  },
+  {
+    "model": "shop.product", "pk": 6,
+    "fields": {
+      "category": 2, "name": "ASUS ROG Zephyrus G16",
+      "description": "Игровой ноутбук с процессором Intel Core Ultra 9 185H, видеокартой NVIDIA RTX 4090 и OLED-дисплеем 2560x1600 240 Гц. 32 ГБ DDR5, 2 ТБ SSD.",
+      "price": "1249990.00", "image": "", "created_at": "2025-02-12T10:00:00Z"
+    }
+  },
+  {
+    "model": "shop.product", "pk": 7,
+    "fields": {
+      "category": 2, "name": "Lenovo ThinkPad X1 Carbon Gen 12",
+      "description": "Бизнес-ноутбук весом 1.12 кг с процессором Intel Core Ultra 7, IPS-дисплеем 14 дюймов 2.8K и аккумулятором на 57 Вт*ч. Защита MIL-SPEC, дактилоскопический сенсор.",
+      "price": "679990.00", "image": "", "created_at": "2025-02-14T11:00:00Z"
+    }
+  },
+
+  {
+    "model": "shop.product", "pk": 8,
+    "fields": {
+      "category": 3, "name": "Samsung QLED 65 Q80C",
+      "description": "65-дюймовый QLED-телевизор с разрешением 4K, технологией Quantum HDR и процессором Neo Quantum. Smart TV на Tizen, частота 120 Гц, поддержка Dolby Atmos.",
+      "price": "429990.00", "image": "", "created_at": "2025-02-15T09:00:00Z"
+    }
+  },
+  {
+    "model": "shop.product", "pk": 9,
+    "fields": {
+      "category": 3, "name": "LG OLED55C3",
+      "description": "55-дюймовый OLED-телевизор с самосветящимися пикселями, идеальным чёрным и процессором Alpha9 Gen6. Поддержка Dolby Vision, G-Sync, FreeSync, 4 порта HDMI 2.1.",
+      "price": "569990.00", "image": "", "created_at": "2025-02-17T10:00:00Z"
+    }
+  },
+
+  {
+    "model": "shop.product", "pk": 10,
+    "fields": {
+      "category": 4, "name": "Apple iPad Pro 12.9 M2",
+      "description": "Планшет с чипом M2, дисплеем Liquid Retina XDR 12.9 дюймов и поддержкой Apple Pencil 2. 8 ГБ RAM, 256 ГБ хранилища, Face ID, Thunderbolt.",
+      "price": "549990.00", "image": "", "created_at": "2025-02-20T09:00:00Z"
+    }
+  },
+  {
+    "model": "shop.product", "pk": 11,
+    "fields": {
+      "category": 4, "name": "Samsung Galaxy Tab S9 Ultra",
+      "description": "Флагманский планшет с AMOLED-экраном 14.6 дюймов, процессором Snapdragon 8 Gen 2, 12 ГБ RAM и стилусом S Pen в комплекте. IP68, 11200 мАч.",
+      "price": "479990.00", "image": "", "created_at": "2025-02-22T10:00:00Z"
+    }
+  },
+
+  {
+    "model": "shop.product", "pk": 12,
+    "fields": {
+      "category": 5, "name": "Sony WH-1000XM5",
+      "description": "Полноразмерные наушники с лучшим в классе шумоподавлением, 30 часами работы и поддержкой Hi-Res Audio. Bluetooth 5.2, быстрая зарядка, складная конструкция.",
+      "price": "149990.00", "image": "", "created_at": "2025-02-25T09:00:00Z"
+    }
+  },
+  {
+    "model": "shop.product", "pk": 13,
+    "fields": {
+      "category": 5, "name": "Apple AirPods Pro 2",
+      "description": "Беспроводные наушники-вкладыши с активным шумоподавлением H2, адаптивным прозрачным режимом и кейсом с MagSafe. До 30 часов с кейсом, IP54.",
+      "price": "109990.00", "image": "", "created_at": "2025-02-27T10:00:00Z"
+    }
+  },
+  {
+    "model": "shop.product", "pk": 14,
+    "fields": {
+      "category": 5, "name": "Samsung Galaxy Buds3 Pro",
+      "description": "Флагманские TWS-наушники с адаптивным ANC, звуком Hi-Fi и удобной посадкой. Bluetooth 5.4, 6 часов без подзарядки, кейс на 24 часа, IP57.",
+      "price": "79990.00", "image": "", "created_at": "2025-03-01T11:00:00Z"
+    }
+  },
+
+  {
+    "model": "shop.product", "pk": 15,
+    "fields": {
+      "category": 6, "name": "Чехол Apple MagSafe для iPhone 15 Pro",
+      "description": "Оригинальный силиконовый чехол Apple с поддержкой MagSafe. Мягкая микрофибра внутри, защита от царапин, точные вырезы для всех кнопок и камеры.",
+      "price": "19990.00", "image": "", "created_at": "2025-03-05T09:00:00Z"
+    }
+  },
+  {
+    "model": "shop.product", "pk": 16,
+    "fields": {
+      "category": 6, "name": "Зарядное устройство Anker 65W GaN",
+      "description": "Компактный сетевой адаптер на 65 Вт с технологией GaN. Два порта USB-C и один USB-A, поддержка PowerDelivery 3.0 и Quick Charge 4+. Заряжает ноутбук, планшет и телефон одновременно.",
+      "price": "14990.00", "image": "", "created_at": "2025-03-07T10:00:00Z"
+    }
+  },
+  {
+    "model": "shop.product", "pk": 17,
+    "fields": {
+      "category": 6, "name": "Кабель Baseus USB-C 240W 2м",
+      "description": "Нейлоновый кабель USB-C с поддержкой мощности до 240 Вт и скоростью передачи данных USB 2.0. Длина 2 метра, совместим с MacBook, iPad, Android-устройствами.",
+      "price": "4990.00", "image": "", "created_at": "2025-03-09T11:00:00Z"
+    }
+  },
+
+  {"model": "shop.review", "pk": 1, "fields": {"product": 1, "author": "Алибек", "text": "Отличный телефон, S Pen очень удобен для заметок и рисования. Камера снимает потрясающе даже ночью. Единственный минус — цена.", "rating": 5, "created_at": "2025-03-01T14:00:00Z"}},
+  {"model": "shop.review", "pk": 2, "fields": {"product": 1, "author": "Дина", "text": "Пользуюсь уже два месяца. Производительность на высшем уровне, нагрева практически нет. Дисплей просто великолепен.", "rating": 5, "created_at": "2025-03-05T16:00:00Z"}},
+  {"model": "shop.review", "pk": 3, "fields": {"product": 1, "author": "Марат", "text": "Хороший флагман, но за эти деньги хотелось бы зарядное устройство в комплекте. S Pen иногда теряется в кармане.", "rating": 4, "created_at": "2025-03-10T11:00:00Z"}},
+
+  {"model": "shop.review", "pk": 4, "fields": {"product": 2, "author": "Сауле", "text": "Перешла с Android, и не пожалела. Камера просто шикарная, видео в 4K смотрится как кино. Titanium корпус очень приятен на ощупь.", "rating": 5, "created_at": "2025-03-02T13:00:00Z"}},
+  {"model": "shop.review", "pk": 5, "fields": {"product": 2, "author": "Темирлан", "text": "Dynamic Island сначала казался маркетингом, но привык и теперь не представляю без него. USB-C наконец-то добавили.", "rating": 5, "created_at": "2025-03-08T15:00:00Z"}},
+
+  {"model": "shop.review", "pk": 6, "fields": {"product": 5, "author": "Айгерим", "text": "MacBook Pro — лучший ноутбук, которым я пользовалась. Батарея держит реально 15-16 часов при обычной работе. M3 справляется с видеомонтажом без нагрева.", "rating": 5, "created_at": "2025-03-03T10:00:00Z"}},
+  {"model": "shop.review", "pk": 7, "fields": {"product": 5, "author": "Нурлан", "text": "Пересел с Windows — первые дни было непривычно, но сейчас обратно не хочу. Дисплей XDR — это отдельный вид искусства.", "rating": 5, "created_at": "2025-03-09T12:00:00Z"}},
+
+  {"model": "shop.review", "pk": 8, "fields": {"product": 6, "author": "Руслан", "text": "Зверь-машина. RTX 4090 в ноутбуке — это что-то. Запускаю Cyberpunk на максималках в 1440p без проблем. Немного шумит под нагрузкой.", "rating": 5, "created_at": "2025-03-04T17:00:00Z"}},
+  {"model": "shop.review", "pk": 9, "fields": {"product": 6, "author": "Асель", "text": "OLED-экран делает цвета невероятно живыми. Для работы с 3D и дизайна — идеально. Вес чуть больше обычного, но терпимо.", "rating": 4, "created_at": "2025-03-11T14:00:00Z"}},
+
+  {"model": "shop.review", "pk": 10, "fields": {"product": 8, "author": "Болат", "text": "Поставил на кухне, смотрим всей семьёй. Картинка QLED очень яркая и сочная. Smart TV работает шустро, приложения устанавливаются легко.", "rating": 4, "created_at": "2025-03-06T19:00:00Z"}},
+
+  {"model": "shop.review", "pk": 11, "fields": {"product": 12, "author": "Жанара", "text": "Лучшие наушники, что у меня были. Шумодав отключает офис полностью. Звук тёплый, детальный, бас не задавлен. 30 часов — правда.", "rating": 5, "created_at": "2025-03-07T18:00:00Z"}},
+  {"model": "shop.review", "pk": 12, "fields": {"product": 12, "author": "Ерлан", "text": "Брал для перелётов. В самолёте шум двигателей почти не слышно. Очень удобно сидят даже в долгих поездках.", "rating": 5, "created_at": "2025-03-12T09:00:00Z"}},
+
+  {"model": "shop.review", "pk": 13, "fields": {"product": 13, "author": "Камила", "text": "Прозрачный режим работает потрясающе — слышно окружение, но музыка не перебивается. Шумодав H2 значительно лучше первого поколения.", "rating": 5, "created_at": "2025-03-08T20:00:00Z"}},
+
+  {"model": "shop.review", "pk": 14, "fields": {"product": 16, "author": "Данияр", "text": "Зарядник маленький, но мощный. Заряжает MacBook и телефон одновременно без потери скорости. GaN — это будущее.", "rating": 5, "created_at": "2025-03-10T16:00:00Z"}}
+]

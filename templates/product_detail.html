@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ product.name }} — TechMart{% endblock %}
+
+{% block content %}
+<div class="page">
+
+  <div class="breadcrumb">
+    <a href="{% url 'home' %}">Главная</a>
+    <span class="breadcrumb-sep">&rsaquo;</span>
+    <a href="{% url 'products' %}">Каталог</a>
+    <span class="breadcrumb-sep">&rsaquo;</span>
+    <span>{{ product.name }}</span>
+  </div>
+
+  <div class="detail-layout">
+    <div class="detail-img">
+      {% if product.image %}
+        <img src="{{ product.image.url }}" alt="{{ product.name }}"/>
+      {% else %}
+        <div class="product-img-placeholder" style="height:100%;border-radius:12px;">
+          <svg width="64" height="64" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="detail-info">
+      <div class="detail-cat">{{ product.category.name }}</div>
+      <div class="detail-name">{{ product.name }}</div>
+      <div class="detail-price">{{ product.price|floatformat:0 }} тг</div>
+
+      {% if product.description %}
+        <p class="detail-desc">{{ product.description }}</p>
+      {% endif %}
+
+      <div class="detail-actions">
+        <a href="{% url 'products' %}" class="btn btn-ghost">&larr; Назад</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="reviews-section">
+    <h2>Отзывы ({{ reviews.count }})</h2>
+
+    <div class="review-list">
+      {% for review in reviews %}
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-avatar">{{ review.author|first|upper }}</div>
+            <div>
+              <div class="review-author">{{ review.author }}</div>
+              <div class="stars">
+                {% for i in "12345" %}
+                  {% if forloop.counter <= review.rating %}&#9733;{% else %}&#9734;{% endif %}
+                {% endfor %}
+              </div>
+            </div>
+            <div class="review-date">{{ review.created_at|date:"d.m.Y" }}</div>
+          </div>
+          <div class="review-text">{{ review.text }}</div>
+        </div>
+      {% empty %}
+        <div style="color:var(--text-muted);font-size:14px;padding:20px 0;">Отзывов пока нет. Будьте первым!</div>
+      {% endfor %}
+    </div>
+  </div>
+
+  {% if user.is_authenticated %}
+    <div class="form-card">
+      <div class="form-title">Оставить отзыв</div>
+      <div class="form-subtitle">Поделитесь мнением о товаре</div>
+
+      <form method="post" action="{% url 'add_review' product.pk %}">
+        {% csrf_token %}
+
+        {% for field in review_form %}
+          <div class="form-group">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}
+              {% for error in field.errors %}
+                <div class="form-error">{{ error }}</div>
+              {% endfor %}
+            {% endif %}
+          </div>
+        {% endfor %}
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Отправить отзыв</button>
+        </div>
+      </form>
+    </div>
+  {% else %}
+    <div class="form-card" style="text-align:center;padding:32px;">
+      <p style="color:var(--text-muted);margin-bottom:16px;">Отзыв оставить могут только авторизованные пользователи</p>
+      <a href="{% url 'login' %}?next={{ request.path }}" class="btn btn-primary">Кіру</a>
+      &nbsp;
+      <a href="{% url 'register' %}" class="btn btn-ghost">Тіркелу</a>
+    </div>
+  {% endif %}
+
+</div>
+{% endblock %}

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}TechMart{% endblock %}</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/style.css' %}"/>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="{% url 'home' %}">Tech<span>Mart</span></a>
+    <ul class="nav-links">
+      <li><a href="{% url 'home' %}" {% if request.resolver_match.url_name == 'home' %}class="active"{% endif %}>Главная</a></li>
+      <li><a href="{% url 'products' %}" {% if request.resolver_match.url_name == 'products' %}class="active"{% endif %}>Каталог</a></li>
+
+      {% if user.is_authenticated %}
+        <li>
+          <a href="{% url 'create_product' %}" class="nav-add {% if request.resolver_match.url_name == 'create_product' %}active{% endif %}">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+            Добавить товар
+          </a>
+        </li>
+        <li style="display:flex;align-items:center;gap:12px;">
+          <span style="font-size:13px;color:var(--text-muted);">{{ user.username }}</span>
+          <form method="post" action="{% url 'logout' %}" style="margin:0;">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-ghost" style="font-size:13px;padding:7px 16px;cursor:pointer;border:none;background:none;">
+              Шығу
+            </button>
+          </form>
+        </li>
+      {% else %}
+        <li><a href="{% url 'login' %}" class="btn btn-ghost" style="font-size:13px;padding:7px 16px;">Кіру</a></li>
+        <li><a href="{% url 'register' %}" class="btn btn-primary" style="font-size:13px;padding:7px 16px;">Тіркелу</a></li>
+      {% endif %}
+    </ul>
+  </div>
+</nav>
+
+<main>
+  {% if messages %}
+    <div style="max-width:1280px;margin:16px auto 0;padding:0 32px;">
+      {% for msg in messages %}
+        <div class="alert alert-{{ msg.tags }}">{{ msg }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+  {% block content %}{% endblock %}
+</main>
+
+<footer>
+  &copy; 2025 TechMart &mdash; интернет-магазин электроники
+</footer>
+
+</body>
+</html>
